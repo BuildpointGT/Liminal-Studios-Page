@@ -1,0 +1,1532 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a10">
+<title>Liminal Studios — Independent Game Development</title>
+
+<style>
+/* ==================================================
+   1. BASIS
+================================================== */
+
+:root {
+    --bg: #090a10;
+    --surface: #131520;
+    --surface2: #1b1e2b;
+    --text: #f5f5fa;
+    --muted: #a4a8ba;
+    --accent: #9272ff;
+    --border: rgba(255,255,255,.09);
+    --header: rgba(9,10,16,.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background .35s, color .35s;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+h3 {
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+section {
+    padding: 90px 0;
+}
+
+.section-intro {
+    max-width: 680px;
+    margin-bottom: 42px;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+/* ==================================================
+   2. HEADER UND NAVIGATION
+================================================== */
+
+header {
+    height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo-symbol {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--accent);
+    border-radius: 9px;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .5px;
+    transition: .2s;
+    padding: 10px 0;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+}
+
+.mobile-menu {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 19px;
+}
+
+/* ==================================================
+   3. SEITENNAVIGATION
+================================================== */
+
+.page {
+    display: none;
+    animation: pageIn .35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   4. BUTTONS
+================================================== */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    background: var(--accent);
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.13);
+}
+
+.button.secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+}
+
+/* ==================================================
+   5. KARTEN
+================================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.card-symbol {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(146,114,255,.13);
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 23px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ==================================================
+   6. HOME
+================================================== */
+
+.home-hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(116,77,255,.19), transparent 40%),
+        linear-gradient(120deg, #090a10, #15172a);
+}
+
+.home-hero::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(146,114,255,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(146,114,255,.035),
+        0 0 0 90px rgba(146,114,255,.025);
+}
+
+.home-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.home-hero p {
+    max-width: 570px;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 35px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==================================================
+   7. PROJECTS
+================================================== */
+
+.project-card {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.project-card .button {
+    margin-top: 25px;
+}
+
+.project-card .tag {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* ==================================================
+   8. HORROR DESIGN
+================================================== */
+
+.horror-theme {
+    --bg: #090606;
+    --surface: #171011;
+    --surface2: #241719;
+    --text: #f5eded;
+    --muted: #b19d9d;
+    --accent: #c64048;
+    --border: rgba(210,70,70,.16);
+    --header: rgba(9,5,6,.95);
+}
+
+.horror-theme .eyebrow {
+    color: #d34b52;
+}
+
+.horror-theme .card-symbol {
+    color: #e35b63;
+    background: rgba(195,59,66,.13);
+}
+
+.horror-theme .card:hover {
+    border-color: #c64048;
+}
+
+.horror-hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(8,4,5,.98), rgba(15,5,7,.72)),
+        radial-gradient(ellipse at 80% 50%, #58171d, #10090a 65%);
+}
+
+.horror-hero::after {
+    content: "";
+    position: absolute;
+    right: 12%;
+    width: 320px;
+    height: 470px;
+    border: 1px solid rgba(195,59,66,.22);
+    background: linear-gradient(180deg, transparent, rgba(195,59,66,.09));
+    transform: skew(-8deg);
+    box-shadow: 0 0 100px rgba(195,59,66,.13);
+}
+
+.horror-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.horror-hero h1 {
+    text-shadow: 0 0 35px rgba(195,59,66,.2);
+}
+
+.horror-hero h1 span {
+    color: #d34b52;
+}
+
+.horror-hero p {
+    max-width: 580px;
+    margin-top: 25px;
+}
+
+/* ==================================================
+   9. PROJECT AETHER – FANTASY DESIGN
+================================================== */
+
+.aether-theme {
+    --bg: #edf2fa;
+    --surface: #ffffff;
+    --surface2: #e5ecf7;
+    --text: #24314a;
+    --muted: #65748e;
+    --accent: #708acb;
+    --border: rgba(52,75,120,.15);
+    --header: rgba(237,242,250,.94);
+}
+
+.aether-theme .logo,
+.aether-theme .nav-link {
+    color: #34425d;
+}
+
+.aether-theme .nav-link:hover,
+.aether-theme .nav-link.active {
+    color: #17243b;
+}
+
+.aether-theme .nav-link.active::after {
+    background: #708acb;
+}
+
+.aether-theme .eyebrow {
+    color: #718bc7;
+}
+
+.aether-theme .card {
+    box-shadow: 0 8px 30px rgba(54,75,112,.05);
+}
+
+.aether-theme .card-symbol {
+    color: #718bc7;
+    background: #edf2fb;
+}
+
+.aether-theme .card:hover {
+    border-color: #8da7d9;
+}
+
+.aether-theme .button {
+    background: #718bc7;
+}
+
+.aether-theme .button.secondary {
+    color: #35445e;
+    border-color: rgba(52,75,120,.25);
+}
+
+.aether-theme .logo-symbol {
+    color: #718bc7;
+    border-color: #718bc7;
+}
+
+.aether-hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 32%, rgba(255,255,255,.95), transparent 30%),
+        radial-gradient(ellipse at 82% 78%, rgba(135,166,224,.48), transparent 40%),
+        linear-gradient(120deg, #dce9fa, #f8f6f0 55%, #cbdcf1);
+}
+
+.aether-hero::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(94,121,181,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.17),
+        0 0 0 75px rgba(255,255,255,.12);
+}
+
+.aether-hero::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: calc(9% + 120px);
+    top: calc(50% - 95px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #f8edc9 20%, #a9c5ed 65%, transparent 75%);
+    filter: blur(2px);
+    box-shadow: 0 0 90px rgba(255,255,255,.8);
+}
+
+.aether-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.aether-hero h1 {
+    color: #253451;
+}
+
+.aether-hero h1 span {
+    color: #6b83c7;
+}
+
+.aether-hero p {
+    color: #53627c;
+    max-width: 590px;
+    margin-top: 25px;
+}
+
+.aether-theme .button.secondary {
+    background: rgba(255,255,255,.25);
+}
+
+/* ==================================================
+   10. AETHER SNEAK PEEKS
+================================================== */
+
+.sneak-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.sneak {
+    min-height: 270px;
+    padding: 27px;
+    border-radius: 13px;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,.8), transparent 25%),
+        linear-gradient(135deg, #c8d8ef, #8ca8d5 50%, #e8e4d7);
+    border: 1px solid rgba(52,75,120,.15);
+}
+
+.sneak.second {
+    background:
+        radial-gradient(circle at 65% 30%, rgba(255,255,255,.8), transparent 20%),
+        linear-gradient(135deg, #e6e8ed, #a9bad9 50%, #d7d2c8);
+}
+
+.sneak-content {
+    position: relative;
+    z-index: 1;
+    color: #263650;
+}
+
+.sneak-content p {
+    color: #425572;
+    font-size: 13px;
+}
+
+/* ==================================================
+   11. NEWS
+================================================== */
+
+.news-date {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.news-card {
+    min-height: 210px;
+}
+
+/* ==================================================
+   12. CONTACT
+================================================== */
+
+.contact-panel {
+    max-width: 700px;
+}
+
+.contact-panel .card {
+    margin-top: 35px;
+}
+
+/* ==================================================
+   13. FOOTER
+================================================== */
+
+footer {
+    padding: 35px 5%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+footer button:hover {
+    color: var(--accent);
+}
+
+/* ==================================================
+   14. RESPONSIVE
+================================================== */
+
+@media (max-width: 950px) {
+    nav {
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 760px) {
+    header {
+        height: 72px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 18px 5%;
+        background: var(--header);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .nav-link {
+        text-align: left;
+        padding: 13px 0;
+        font-size: 13px;
+    }
+
+    .nav-link.active::after {
+        display: none;
+    }
+
+    .home-hero,
+    .horror-hero,
+    .aether-hero {
+        min-height: 570px;
+    }
+
+    .home-hero::after,
+    .horror-hero::after,
+    .aether-hero::before,
+    .aether-hero::after {
+        opacity: .25;
+        right: -130px;
+    }
+
+    .card-grid,
+    .sneak-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================================================
+     HEADER
+================================================== -->
+
+<header>
+    <a class="logo" href="#home" onclick="navigate('home'); return false;">
+        <span class="logo-symbol">L</span>
+        <span>LIMINAL STUDIOS</span>
+    </a>
+
+    <button class="mobile-menu" onclick="toggleMenu()" aria-label="Navigation öffnen">
+        ☰
+    </button>
+
+    <nav id="navigation">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
+        <button class="nav-link" data-page="projects" onclick="navigate('projects')">Projects</button>
+        <button class="nav-link" data-page="horror" onclick="navigate('horror')">Horror</button>
+        <button class="nav-link" data-page="aether" onclick="navigate('aether')">Project Aether</button>
+        <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+        <button class="nav-link" data-page="news" onclick="navigate('news')">News</button>
+        <button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button>
+    </nav>
+</header>
+
+<!-- ==================================================
+     HOME
+================================================== -->
+
+<main>
+
+<div class="page active" id="page-home">
+
+    <div class="home-hero">
+        <div class="container">
+            <div class="eyebrow">Independent Game Development Studio</div>
+
+            <h1>
+                Enter the<br>
+                <span class="accent">Unknown.</span>
+            </h1>
+
+            <p>
+                Liminal Studios creates immersive interactive experiences.
+                From unsettling horror environments to expansive fantasy
+                worlds, we explore different ways to bring ideas to life.
+            </p>
+
+            <div class="button-row">
+                <button class="button" onclick="navigate('projects')">
+                    Explore Projects →
+                </button>
+
+                <button class="button secondary" onclick="navigate('about')">
+                    About the Studio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <strong>Independent</strong>
+                <span>Studio Identity</span>
+            </div>
+
+            <div class="stat">
+                <strong>Multiple Worlds</strong>
+                <span>Different Experiences</span>
+            </div>
+
+            <div class="stat">
+                <strong>In Development</strong>
+                <span>Creative Projects</span>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Our Divisions</div>
+            <h2>Different worlds.<br>Different experiences.</h2>
+
+            <p class="section-intro">
+                Every project has its own identity, atmosphere and creative
+                direction. Our studio works across different genres.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-symbol">◈</div>
+                    <h3>Horror Games</h3>
+                    <p>
+                        Psychological tension, unsettling environments
+                        and experiences that challenge the player's
+                        perception of reality.
+                    </p>
+                    <br>
+                    <button class="button secondary" onclick="navigate('horror')">
+                        Explore Horror →
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">✧</div>
+                    <h3>Liminal Realms</h3>
+                    <p>
+                        Expansive fantasy worlds, character development
+                        and adventures centered around exploration.
+                    </p>
+                    <br>
+                    <button class="button secondary" onclick="navigate('aether')">
+                        Discover Project Aether →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     PROJECTS
+================================================== -->
+
+<div class="page" id="page-projects">
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Our Portfolio</div>
+            <h1>Our <span class="accent">Projects.</span></h1>
+
+            <p class="section-intro">
+                Explore the projects and concepts currently associated
+                with Liminal Studios.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card project-card">
+                    <div class="card-symbol">✧</div>
+                    <h3>Project Aether</h3>
+                    <p>
+                        An expansive fantasy experience focused on
+                        exploration, character development and a world
+                        full of possibilities.
+                    </p>
+                    <span class="tag">Working Title · Liminal Realms</span>
+                    <button class="button" onclick="navigate('aether')">
+                        Explore Project →
+                    </button>
+                </div>
+
+                <div class="card project-card">
+                    <div class="card-symbol">◇</div>
+                    <h3>VERIDIAN</h3>
+                    <p>
+                        A separate project in development.
+                        More information will be revealed in the future.
+                    </p>
+                    <span class="tag">In Development</span>
+                </div>
+
+                <div class="card project-card">
+                    <div class="card-symbol">▧</div>
+                    <h3>Backrooms</h3>
+                    <p>
+                        An atmospheric horror experience inspired by
+                        endless, unfamiliar spaces and unsettling
+                        environments.
+                    </p>
+                    <span class="tag">Horror Division</span>
+                    <button class="button secondary" onclick="navigate('horror')">
+                        Horror Division →
+                    </button>
+                </div>
+
+                <div class="card project-card">
+                    <div class="card-symbol">＋</div>
+                    <h3>Future Projects</h3>
+                    <p>
+                        New concepts and experiences are being explored.
+                        Further announcements will follow.
+                    </p>
+                    <span class="tag">More Coming Soon</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     HORROR
+================================================== -->
+
+<div class="page horror-theme" id="page-horror">
+
+    <div class="horror-hero">
+        <div class="container">
+            <div class="eyebrow">Liminal Studios · Horror Division</div>
+
+            <h1>
+                Fear the<br>
+                <span>Unknown.</span>
+            </h1>
+
+            <p>
+                Enter environments where reality feels unfamiliar.
+                Explore unsettling places, face the unknown and question
+                what might be waiting beyond the darkness.
+            </p>
+
+            <div class="button-row">
+                <button class="button" onclick="navigate('projects')">
+                    View Horror Projects →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Our Philosophy</div>
+            <h2>Beyond the familiar.</h2>
+
+            <p class="section-intro">
+                Horror is more than what can be seen. We focus on
+                atmosphere, environmental storytelling, uncertainty
+                and psychological tension.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-symbol">▧</div>
+                    <h3>Backrooms</h3>
+                    <p>
+                        Endless corridors. Familiar spaces that feel wrong.
+                        An environment where the ordinary becomes disturbing.
+                    </p>
+                    <span class="tag">Horror · Exploration</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">◉</div>
+                    <h3>Future Horror Projects</h3>
+                    <p>
+                        New horror concepts are being explored.
+                        Details will be announced as development progresses.
+                    </p>
+                    <span class="tag">More Coming Soon</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Our Direction</div>
+            <h2>Atmosphere is everything.</h2>
+            <p class="section-intro">
+                We aim to create experiences where sound, lighting,
+                architecture and storytelling work together to create
+                a distinctive atmosphere.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     PROJECT AETHER
+================================================== -->
+
+<div class="page aether-theme" id="page-aether">
+
+    <div class="aether-hero">
+        <div class="container">
+            <div class="eyebrow">Liminal Realms · Working Title</div>
+
+            <h1>
+                Project<br>
+                <span>Aether.</span>
+            </h1>
+
+            <p>
+                A world waiting to be discovered. Create your own character,
+                explore a vast fantasy setting and experience an adventure
+                filled with possibilities.
+            </p>
+
+            <div class="button-row">
+                <button class="button" onclick="scrollToSection('aether-details')">
+                    Discover the World ↓
+                </button>
+
+                <button class="button secondary" onclick="navigate('projects')">
+                    All Projects
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="aether-details">
+        <div class="container">
+            <div class="eyebrow">The Experience</div>
+            <h2>A world of possibilities.</h2>
+
+            <p class="section-intro">
+                Project Aether is planned as an expansive fantasy experience.
+                Its focus lies on freedom, exploration, character customization
+                and a world that offers different paths for every player.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-symbol">✧</div>
+                    <h3>Character Creation</h3>
+                    <p>
+                        Create and customize your own character.
+                        Appearance, identity and personal choices
+                        are central to the experience.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">◇</div>
+                    <h3>Fantasy World</h3>
+                    <p>
+                        Discover different locations, environments,
+                        cultures and places across a large fantasy setting.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">⚔</div>
+                    <h3>Combat & Abilities</h3>
+                    <p>
+                        Develop your own approach to combat.
+                        Weapons, magic and abilities form part
+                        of the planned experience.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">◎</div>
+                    <h3>Multiplayer</h3>
+                    <p>
+                        Experience the world together with other players
+                        and discover what the world has to offer.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">First Impressions</div>
+            <h2>World Sneak Peeks.</h2>
+
+            <p class="section-intro">
+                A first glimpse into the atmosphere and visual direction
+                of Project Aether.
+            </p>
+
+            <div class="sneak-grid">
+
+                <div class="sneak">
+                    <div class="sneak-content">
+                        <h3>The World</h3>
+                        <p>
+                            Vast landscapes and places waiting to be explored.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sneak second">
+                    <div class="sneak-content">
+                        <h3>Beyond the Horizon</h3>
+                        <p>
+                            A glimpse into the atmosphere of a new adventure.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p style="font-size:11px; margin-top:15px;">
+                Visual placeholders. Official screenshots and concept artwork
+                can be added later.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Liminal Realms</div>
+            <h2>More than one adventure.</h2>
+            <p class="section-intro">
+                Liminal Realms is the fantasy-focused division of
+                Liminal Studios. Its projects explore different worlds,
+                settings and forms of interactive storytelling.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     ABOUT
+================================================== -->
+
+<div class="page" id="page-about">
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">About Liminal Studios</div>
+
+            <h1>
+                Behind the<br>
+                <span class="accent">Worlds.</span>
+            </h1>
+
+            <p class="section-intro" style="margin-top:30px;">
+                Liminal Studios is an independent game development studio
+                based in Paderborn, Germany. We focus on creating interactive
+                experiences across different genres and worlds.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-symbol">◈</div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        We want to create memorable experiences through
+                        distinctive worlds, atmosphere and meaningful
+                        player interaction.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">✧</div>
+                    <h3>Our Approach</h3>
+                    <p>
+                        Every project has its own identity.
+                        We develop each experience with its own
+                        visual direction and creative goals.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">◎</div>
+                    <h3>Our Studio</h3>
+                    <p>
+                        Independent development, creative experimentation
+                        and a focus on building original interactive worlds.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-symbol">⌘</div>
+                    <h3>Our Location</h3>
+                    <p>
+                        Based in Paderborn, Germany.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     NEWS
+================================================== -->
+
+<div class="page" id="page-news">
+
+    <section>
+        <div class="container">
+            <div class="eyebrow">Latest Updates</div>
+            <h1>Studio <span class="accent">News.</span></h1>
+
+            <p class="section-intro">
+                Updates, announcements and insights into the development
+                of Liminal Studios and its projects.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="card news-card">
+                    <div class="news-date">Studio Update</div>
+                    <h3>Welcome to Liminal Studios</h3>
+                    <p>
+                        The official studio website is being established.
+                        More information about the studio and its projects
+                        will be published here.
+                    </p>
+                    <span class="tag">Studio</span>
+                </div>
+
+                <div class="card news-card">
+                    <div class="news-date">Project Update</div>
+                    <h3>Project Aether</h3>
+                    <p>
+                        The fantasy project continues to take shape.
+                        More details and visual material will follow.
+                    </p>
+                    <span class="tag">Liminal Realms</span>
+                </div>
+
+                <div class="card news-card">
+                    <div class="news-date">Development</div>
+                    <h3>VERIDIAN</h3>
+                    <p>
+                        Further information about the project
+                        will be announced at a later stage.
+                    </p>
+                    <span class="tag">Project Update</span>
+                </div>
+
+            </div>
+
+            <p style="font-size:11px; margin-top:25px;">
+                The entries above are initial website placeholders,
+                not announcements of completed development milestones.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================================================
+     CONTACT
+================================================== -->
+
+<div class="page" id="page-contact">
+
+    <section>
+        <div class="container contact-panel">
+            <div class="eyebrow">Get in Touch</div>
+            <h1>Let's <span class="accent">Talk.</span></h1>
+
+            <p class="section-intro" style="margin-top:25px;">
+                For general inquiries, collaboration requests or other
+                studio-related matters, contact Liminal Studios.
+            </p>
+
+            <div class="card">
+                <div class="card-symbol">✉</div>
+                <h3>Contact Information</h3>
+                <p>
+                    Our official contact address will be published here
+                    once the studio domain and email address have
+                    been configured.
+                </p>
+                <span class="tag">Contact information coming soon</span>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+</main>
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer>
+    <div>
+        © <span id="year"></span> Liminal Studios. All rights reserved.
+    </div>
+
+    <div>
+        <button onclick="navigate('about')">About</button>
+        &nbsp; · &nbsp;
+        <button onclick="navigate('projects')">Projects</button>
+        &nbsp; · &nbsp;
+        <button onclick="navigate('contact')">Contact</button>
+    </div>
+</footer>
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+const pageNames = [
+    "home",
+    "projects",
+    "horror",
+    "aether",
+    "about",
+    "news",
+    "contact"
+];
+
+let currentPage = "home";
+
+const body = document.body;
+const navigation = document.getElementById("navigation");
+
+/* ----------------------------------------------
+   Seite wechseln
+---------------------------------------------- */
+
+function navigate(pageName) {
+
+    if (!pageNames.includes(pageName)) {
+        pageName = "home";
+    }
+
+    currentPage = pageName;
+
+    // Alle Seiten ausblenden
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    // Gewählte Seite anzeigen
+    const selectedPage = document.getElementById("page-" + pageName);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    // Navigation aktualisieren
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === pageName
+        );
+    });
+
+    // Eigenes Design je nach Bereich
+    body.classList.remove("horror-theme", "aether-theme");
+
+    if (pageName === "horror") {
+        body.classList.add("horror-theme");
+    }
+
+    if (pageName === "aether") {
+        body.classList.add("aether-theme");
+    }
+
+    // Mobile Navigation schließen
+    navigation.classList.remove("open");
+
+    // URL aktualisieren, ohne neue HTML-Datei zu laden
+    history.pushState(
+        { page: pageName },
+        "",
+        "#" + pageName
+    );
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    document.title =
+        pageName === "home"
+            ? "Liminal Studios"
+            : pageName.charAt(0).toUpperCase() +
+              pageName.slice(1) + " | Liminal Studios";
+}
+
+/* ----------------------------------------------
+   Browser Zurück / Vorwärts
+---------------------------------------------- */
+
+window.addEventListener("popstate", () => {
+    const pageName = location.hash.replace("#", "") || "home";
+
+    if (pageNames.includes(pageName)) {
+        showPageWithoutHistory(pageName);
+    } else {
+        showPageWithoutHistory("home");
+    }
+});
+
+function showPageWithoutHistory(pageName) {
+
+    currentPage = pageName;
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page-" + pageName)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === pageName
+        );
+    });
+
+    body.classList.remove("horror-theme", "aether-theme");
+
+    if (pageName === "horror") {
+        body.classList.add("horror-theme");
+    }
+
+    if (pageName === "aether") {
+        body.classList.add("aether-theme");
+    }
+
+    navigation.classList.remove("open");
+    window.scrollTo(0, 0);
+}
+
+/* ----------------------------------------------
+   Mobile Navigation
+---------------------------------------------- */
+
+function toggleMenu() {
+    navigation.classList.toggle("open");
+}
+
+/* ----------------------------------------------
+   Zu einem Abschnitt scrollen
+---------------------------------------------- */
+
+function scrollToSection(sectionId) {
+
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+/* ----------------------------------------------
+   Initialisierung
+---------------------------------------------- */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const initialPage = location.hash.replace("#", "");
+
+if (pageNames.includes(initialPage)) {
+    showPageWithoutHistory(initialPage);
+} else {
+    showPageWithoutHistory("home");
+    history.replaceState(
+        { page: "home" },
+        "",
+        "#home"
+    );
+}
+</script>
+
+</body>
+</html>
