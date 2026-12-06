@@ -108,15 +108,24 @@ font-weight:800;
 letter-spacing:2px;
 white-space:nowrap;
 }
-.logo-symbol{
-width:37px;
-height:37px;
-display:grid;
-place-items:center;
-border:2px solid var(--accent);
-border-radius:9px;
-color:var(--accent);
-font-size:20px;
+.logo-image{
+width:auto;
+height:42px;
+max-width:150px;
+object-fit:contain;
+display:block;
+}
+.footer-brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.footer-logo{
+width:auto;
+height:28px;
+max-width:110px;
+object-fit:contain;
+display:block;
 }
 nav{display:flex;align-items:center;gap:23px}
 .nav-link{
@@ -707,7 +716,7 @@ transition-duration:.01ms!important;
 
 <header>
 <a class="logo" href="#home" aria-label="Liminal Studios home" onclick="navigate('home');return false">
-<span class="logo-symbol">L</span>
+<img class="logo-image" src="liminal-studios-logo.jpeg" alt="Liminal Studios logo">
 <span>LIMINAL STUDIOS</span>
 </a>
 
@@ -1263,7 +1272,10 @@ For general inquiries, collaboration requests or other studio-related matters, c
 </main>
 
 <footer>
-<div>© <span id="year"></span> Liminal Studios. All rights reserved.</div>
+<div class="footer-brand">
+<img class="footer-logo" src="liminal-studios-logo.jpeg" alt="Liminal Studios logo">
+<span>© <span id="year"></span> Liminal Studios. All rights reserved.</span>
+</div>
 <div class="footer-links">
 <button onclick="navigate('about')">About</button>
 <button onclick="navigate('projects')">Projects</button>
