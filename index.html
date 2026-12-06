@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -557,6 +556,79 @@ text-decoration:underline;
 text-underline-offset:4px;
 }
 
+/* Support */
+.support-panel{max-width:900px}
+.support-description{max-width:820px}
+.support-description p+p{margin-top:16px}
+.support-goal{
+margin:34px 0 28px;
+padding:30px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:var(--radius);
+}
+.support-goal-label{
+color:var(--muted);
+font-size:11px;
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+.support-goal-amount{
+display:block;
+margin-top:5px;
+font-size:clamp(38px,6vw,58px);
+line-height:1.2;
+font-weight:800;
+color:var(--accent);
+}
+.budget-wrap{
+width:100%;
+overflow-x:auto;
+border:1px solid var(--border);
+border-radius:var(--radius);
+background:var(--surface);
+}
+.budget-table{
+width:100%;
+border-collapse:collapse;
+text-align:left;
+font-size:14px;
+}
+.budget-table th,.budget-table td{
+padding:15px 19px;
+border-bottom:1px solid var(--border);
+}
+.budget-table th{
+color:var(--text);
+font-size:11px;
+letter-spacing:1px;
+text-transform:uppercase;
+background:var(--surface2);
+}
+.budget-table td{color:var(--muted)}
+.budget-table th:last-child,.budget-table td:last-child{
+text-align:right;
+white-space:nowrap;
+}
+.budget-table tfoot td{
+color:var(--text);
+font-weight:800;
+border-bottom:0;
+}
+.support-notes{margin-top:22px}
+.support-notes p+p{margin-top:10px}
+.support-cta{margin-top:28px}
+.support-cta .button{min-height:50px;text-align:center}
+.support-transparency{
+margin-top:25px;
+padding:20px 22px;
+border-left:3px solid var(--accent);
+background:var(--surface);
+border-radius:0 8px 8px 0;
+font-size:13px;
+}
+
 /* Footer */
 footer{
 padding:35px 5%;
@@ -614,6 +686,10 @@ right:-130px;
 section{padding:65px 0}
 h1{letter-spacing:-2px}
 footer{flex-direction:column;align-items:flex-start}
+.support-goal{padding:24px}
+.budget-table{min-width:480px}
+.budget-table th,.budget-table td{padding:13px 15px}
+.support-cta .button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{
@@ -644,6 +720,7 @@ transition-duration:.01ms!important;
 <button class="nav-link" data-page="aether" onclick="navigate('aether')">Project Aether</button>
 <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
 <button class="nav-link" data-page="news" onclick="navigate('news')">News</button>
+<button class="nav-link" data-page="support" onclick="navigate('support')">Unterstützen</button>
 <button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button>
 </nav>
 </header>
@@ -1078,16 +1155,85 @@ We focus on creating interactive experiences across different genres and worlds.
 <div class="eyebrow">Studio Updates</div>
 <h1>Studio <span class="accent">News.</span></h1>
 <p class="section-intro">
-Official announcements and updates from Liminal Studios will be published here.
+Offizielle Ankündigungen und Neuigkeiten von Liminal Studios.
 </p>
-<div class="news-empty">
-<div class="card-symbol">◷</div>
-<h3>No announcements yet.</h3>
-<p>
-There are currently no published studio announcements.
-Please check back later for official updates about Liminal Studios and its projects.
-</p>
+<div class="card-grid">
+<article class="news-card card">
+<div class="news-date"><time datetime="2026-12-06">06.12.2026</time></div>
+<h3>Liminal Studios benötigt zusätzliche finanzielle Mittel für die weitere Entwicklung</h3>
+<p>Während der weiteren Planung unserer Spiele und der damit verbundenen Entwicklungsprozesse ist uns bewusst geworden, dass die Umsetzung unserer Vorstellungen deutlich mehr finanzielle Mittel erfordert als ursprünglich angenommen.</p>
+<p style="margin-top:14px">Um unsere Projekte mit dem gewünschten Qualitätsanspruch entwickeln zu können, benötigen wir unter anderem vier leistungsfähige Workstations, professionelle Animationen, Cutscenes, Motion-Capture-Technologie, grafische Effekte und zusätzliche Entwicklungskapazitäten.</p>
+<p style="margin-top:14px">Diese Anforderungen betreffen nicht nur ein einzelnes Spiel, sondern die zukünftige Entwicklung von Liminal Studios als Ganzes.</p>
+<p style="margin-top:14px">Deshalb haben wir uns dazu entschieden, eine Möglichkeit zur freiwilligen finanziellen Unterstützung einzurichten.</p>
+<p style="margin-top:14px">Unser aktuelles Finanzierungsziel liegt bei 26.000 Euro. Die geplante Mittelverwendung umfasst sowohl konkrete Entwicklungs- und Anschaffungskosten als auch eine finanzielle Reserve.</p>
+<p style="margin-top:14px">Wer unsere Arbeit unterstützen möchte, findet ab sofort eine entsprechende Möglichkeit auf unserer Website.</p>
+<p style="margin-top:14px">Jede Unterstützung kann dazu beitragen, Liminal Studios und seine zukünftigen Projekte weiterzuentwickeln.</p>
+<div class="button-row"><button class="button secondary" onclick="navigate('support')">Liminal Studios unterstützen →</button></div>
+</article>
+
+<article class="news-card card">
+<div class="news-date"><time datetime="2026-12-05">05.12.2026</time></div>
+<h3>Liminal Studios beginnt die Concept-Art-Phase seines ersten Spiels</h3>
+<p>Bei Liminal Studios hat die Concept-Art-Phase unseres ersten Spiels begonnen.</p>
+<p style="margin-top:14px">Damit starten wir einen wichtigen Schritt in der visuellen Entwicklung unseres ersten Projekts. In dieser Phase beschäftigen wir uns mit der gestalterischen Ausarbeitung von Charakteren, Kleidung, Ausrüstung, Umgebungen und weiteren visuellen Elementen.</p>
+<p style="margin-top:14px">Ziel ist es, eine klare visuelle Richtung für das Spiel zu entwickeln und wichtige Gestaltungsideen bereits vor ihrer technischen Umsetzung festzuhalten.</p>
+<p style="margin-top:14px">Die Concept-Art-Arbeit soll eine wichtige Grundlage für die späteren Entwicklungsphasen schaffen und uns dabei helfen, unsere Vorstellungen strukturiert auszuarbeiten.</p>
+<p style="margin-top:14px">Wir freuen uns darauf, diesen neuen Entwicklungsschritt zu beginnen und die visuelle Identität unseres ersten Spiels nach und nach auszuarbeiten.</p>
+</article>
 </div>
+</div>
+</section>
+</div>
+
+<!-- SUPPORT -->
+<div class="page" id="page-support">
+<section>
+<div class="container support-panel">
+<div class="eyebrow">Freiwillige Unterstützung</div>
+<h1>Liminal Studios <span class="accent">unterstützen.</span></h1>
+<div class="section-intro support-description" style="margin-top:30px">
+<p>Liminal Studios entwickelt eigene Videospielprojekte und möchte langfristig hochwertige, umfangreiche und technisch anspruchsvolle Spielerlebnisse erschaffen.</p>
+<p>Während der Planung unserer Spiele und der zukünftigen Entwicklung unseres Studios ist uns deutlich geworden, dass die Umsetzung unserer Vorstellungen wesentlich mehr finanzielle Mittel erfordert als ursprünglich angenommen.</p>
+<p>Um unsere Projekte mit dem gewünschten Qualitätsanspruch realisieren zu können, benötigen wir unter anderem leistungsfähige Workstations, professionelle Animationen, Cutscenes, Motion-Capture-Technologie, grafische Effekte, Software und zusätzliche Entwicklerkapazitäten.</p>
+<p>Die Unterstützung kommt der gesamten Entwicklung von Liminal Studios zugute und ist nicht auf ein einzelnes Spiel beschränkt.</p>
+<p>Deshalb haben wir eine freiwillige Möglichkeit zur finanziellen Unterstützung eingerichtet.</p>
+</div>
+
+<div class="support-goal">
+<span class="support-goal-label">Aktuelles Finanzierungsziel</span>
+<strong class="support-goal-amount">26.000 €</strong>
+</div>
+
+<h2>Geplante Mittelverwendung</h2>
+<div class="budget-wrap" role="region" aria-label="Tabelle zur geplanten Mittelverwendung" tabindex="0">
+<table class="budget-table">
+<thead><tr><th scope="col">Bereich</th><th scope="col">Budget</th></tr></thead>
+<tbody>
+<tr><td>Vier professionelle Workstations</td><td>10.000 €</td></tr>
+<tr><td>Motion-Capture-System</td><td>3.500 €</td></tr>
+<tr><td>Shader-, Grafik- und Effekt-Tools</td><td>500 €</td></tr>
+<tr><td>Animationen und Cutscenes</td><td>4.500 €</td></tr>
+<tr><td>Software und Lizenzen</td><td>1.000 €</td></tr>
+<tr><td>Externe Entwickler und Designer</td><td>2.000 €</td></tr>
+<tr><td>Sonstige Entwicklungskosten</td><td>1.500 €</td></tr>
+<tr><td>Finanzielle Reserve</td><td>3.000 €</td></tr>
+</tbody>
+<tfoot><tr><td>Gesamt</td><td>26.000 €</td></tr></tfoot>
+</table>
+</div>
+
+<div class="support-notes">
+<p>Die Workstations sind mit jeweils 2.500 € kalkuliert. Dabei wird eine leistungsfähige Grafikkarte vorausgesetzt.</p>
+<p>Die Reserve ist für unerwartete Ausgaben, mögliche Steuern, Gebühren und Preissteigerungen vorgesehen.</p>
+<p>Die genannten Beträge sind eine aktuelle Planungsgrundlage und keine bereits getätigten Ausgaben oder verbindlichen Kaufangebote.</p>
+</div>
+
+<div class="support-cta">
+<a class="button" href="https://gofund.me/14469fce2" target="_blank" rel="noopener noreferrer">Jetzt Liminal Studios unterstützen ↗</a>
+<p class="small-note">Die Zahlungsabwicklung erfolgt direkt über GoFundMe. Liminal Studios betreibt auf dieser Website kein eigenes Zahlungssystem.</p>
+</div>
+
+<p class="support-transparency">Die dargestellte Mittelverwendung ist eine aktuelle Planungsgrundlage. Die tatsächliche Verwendung der Unterstützung kann sich im Laufe der Entwicklung verändern. Jede Unterstützung erfolgt freiwillig.</p>
 </div>
 </section>
 </div>
@@ -1122,6 +1268,7 @@ For general inquiries, collaboration requests or other studio-related matters, c
 <button onclick="navigate('about')">About</button>
 <button onclick="navigate('projects')">Projects</button>
 <button onclick="navigate('news')">News</button>
+<button onclick="navigate('support')">Unterstützen</button>
 <button onclick="navigate('contact')">Contact</button>
 </div>
 </footer>
@@ -1136,6 +1283,7 @@ const pageNames=[
 'veridian',
 'about',
 'news',
+'support',
 'contact'
 ];
 
@@ -1217,6 +1365,7 @@ backrooms:'Backrooms',
 veridian:'VERIDIAN',
 about:'About',
 news:'News',
+support:'Liminal Studios unterstützen',
 contact:'Contact'
 };
 
