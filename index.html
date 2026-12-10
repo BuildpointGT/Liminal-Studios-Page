@@ -408,6 +408,15 @@ linear-gradient(135deg,#e6e8ed,#a9bad9 50%,#d7d2c8);
 .sneak-content{position:relative;z-index:1;color:#263650}
 .sneak-content p{color:#425572;font-size:13px}
 
+.sneak-timeline{position:relative;max-width:900px;margin:48px auto 0;padding-left:34px}
+.sneak-timeline:before{content:"";position:absolute;top:7px;bottom:8px;left:9px;width:2px;background:linear-gradient(180deg,#8da8d8,#c5d2e8)}
+.timeline-entry{position:relative;margin:0 0 30px;padding:25px 28px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 30px rgba(54,75,112,.05)}
+.timeline-entry:before{content:"";position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;background:#718bc7;border:4px solid var(--bg);box-shadow:0 0 0 1px #718bc7}
+.timeline-date{color:#718bc7;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.timeline-entry h3{color:var(--text);margin-bottom:12px}
+.timeline-entry p{color:var(--muted);font-size:14px}
+.timeline-entry p+p{margin-top:12px}
+
 /* Backrooms */
 .backrooms-theme{
 --bg:#080a07;
@@ -691,6 +700,9 @@ opacity:.18;
 right:-130px;
 }
 .card-grid,.sneak-grid{grid-template-columns:1fr}
+.sneak-timeline{padding-left:27px}
+.timeline-entry{padding:22px}
+.timeline-entry:before{left:-26px}
 .stats{grid-template-columns:1fr;gap:25px}
 section{padding:65px 0}
 h1{letter-spacing:-2px}
@@ -710,7 +722,6 @@ transition-duration:.01ms!important;
 }
 </style>
 </head>
-
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -726,7 +737,7 @@ transition-duration:.01ms!important;
 <button class="nav-link active" data-page="home" onclick="navigate('home')">Home</button>
 <button class="nav-link" data-page="projects" onclick="navigate('projects')">Projects</button>
 <button class="nav-link" data-page="horror" onclick="navigate('horror')">Horror Division</button>
-<button class="nav-link" data-page="aether" onclick="navigate('aether')">Project Aether</button>
+<button class="nav-link" data-page="liminal-realms" onclick="navigate('liminal-realms')">Liminal Realms</button>
 <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
 <button class="nav-link" data-page="news" onclick="navigate('news')">News</button>
 <button class="nav-link" data-page="support" onclick="navigate('support')">Support</button>
@@ -786,7 +797,7 @@ Psychological tension, unsettling environments and experiences that challenge th
 Fantasy worlds, character development and adventures centered around exploration and discovery.
 </p>
 <br>
-<button class="button secondary" onclick="navigate('aether')">Discover Liminal Realms →</button>
+<button class="button secondary" onclick="navigate('liminal-realms')">Discover Liminal Realms →</button>
 </div>
 </div>
 </div>
@@ -930,6 +941,49 @@ We aim to create experiences where sound, lighting, architecture and storytellin
 </section>
 </div>
 
+<!-- LIMINAL REALMS -->
+<div class="page aether-theme" id="page-liminal-realms">
+<div class="aether-hero">
+<div class="container">
+<div class="eyebrow">Liminal Studios · Fantasy Division</div>
+<h1>Liminal<br><span>Realms.</span></h1>
+<p>
+Liminal Realms is the fantasy-focused division of Liminal Studios.
+Its projects explore different worlds, settings and forms of interactive storytelling.
+</p>
+<div class="button-row">
+<button class="button" onclick="navigate('aether')">Explore Project Aether →</button>
+<button class="button secondary" onclick="navigate('projects')">All Projects</button>
+</div>
+</div>
+</div>
+
+<section>
+<div class="container">
+<div class="eyebrow">Our Direction</div>
+<h2>More than one adventure.</h2>
+<p class="section-intro">
+Liminal Realms brings together the fantasy projects of Liminal Studios.
+Each world can develop its own identity, characters and stories while sharing
+the division's focus on exploration and discovery.
+</p>
+
+<div class="card-grid">
+<div class="card project-card">
+<div class="card-symbol">✧</div>
+<h3>Project Aether</h3>
+<p>
+An expansive fantasy experience focused on exploration, character development
+and a world full of possibilities.
+</p>
+<span class="tag">Fantasy · MMORPG</span>
+<button class="button" onclick="navigate('aether')">Explore Project Aether →</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+
 <!-- PROJECT AETHER -->
 <div class="page aether-theme" id="page-aether">
 <div class="aether-hero">
@@ -941,7 +995,7 @@ A world waiting to be discovered. Create your own character, explore a vast fant
 </p>
 <div class="button-row">
 <button class="button" onclick="scrollToSection('aether-details')">Discover the World ↓</button>
-<button class="button secondary" onclick="navigate('projects')">All Projects</button>
+<button class="button secondary" onclick="navigate('liminal-realms')">Liminal Realms</button>
 </div>
 </div>
 </div>
@@ -954,22 +1008,26 @@ A world waiting to be discovered. Create your own character, explore a vast fant
 Project Aether is planned as an expansive fantasy experience.
 Its focus lies on freedom, exploration, character customization and a world that offers different paths for every player.
 </p>
+
 <div class="card-grid">
 <div class="card">
 <div class="card-symbol">✧</div>
 <h3>Character Creation</h3>
 <p>Create and customize your own character. Appearance, identity and personal choices are central to the experience.</p>
 </div>
+
 <div class="card">
 <div class="card-symbol">◇</div>
 <h3>Fantasy World</h3>
 <p>Discover different locations, environments, cultures and places across a large fantasy setting.</p>
 </div>
+
 <div class="card">
 <div class="card-symbol">⚔</div>
 <h3>Combat & Abilities</h3>
 <p>Develop your own approach to combat. Weapons, magic and abilities form part of the planned experience.</p>
 </div>
+
 <div class="card">
 <div class="card-symbol">◎</div>
 <h3>Multiplayer</h3>
@@ -979,41 +1037,76 @@ Its focus lies on freedom, exploration, character customization and a world that
 </div>
 </section>
 
-<section>
+<section id="aether-sneak-peeks">
 <div class="container">
-<div class="eyebrow">First Impressions</div>
-<h2>World Sneak Peeks.</h2>
+<div class="eyebrow">Development Updates</div>
+<h2>Project Aether Sneak Peeks.</h2>
 <p class="section-intro">
-A visual placeholder for the atmosphere and visual direction of Project Aether.
+Follow the development of Project Aether through official sneak peeks.
+Each entry includes its publication date, title and the information we are ready to share.
 </p>
-<div class="sneak-grid">
-<div class="sneak">
-<div class="sneak-content">
-<h3>The World</h3>
-<p>Vast landscapes and places waiting to be explored.</p>
+
+<div class="sneak-timeline">
+<article class="timeline-entry">
+<div class="timeline-date"><time datetime="YYYY-MM-DD">04.12.2026</time></div>
+<h3>SNEAK PEEK #01 – Character Creation</h3>
+<p><strong>Your character. Your identity. Your world.</strong></p>
+<p>
+In Project Everworld soll jeder Spieler seinen eigenen Charakter bis ins Detail gestalten können.
+
+Unser Charaktererstellungssystem bietet umfangreiche Anpassungsmöglichkeiten – von Gesichtszügen, Frisuren und Augen bis hin zu Körperbau, Proportionen und Kleidung.
+
+Ein besonderes Feature ist das geplante Eye Canvas, mit dem Spieler eigene Augenmuster und Farbverläufe gestalten können.
+
+Unser Ziel: Jeder Charakter soll einzigartig sein und die Persönlichkeit seines Spielers widerspiegeln.
+
+Das System soll so umfangreich wie möglich sein.
+</p>
+</article>
+<article class="timeline-entry">
+<div class="timeline-date"><time datetime="YYYY-MM-DD">DD.MM.YYYY</time></div>
+<h3>SNEAK PEEK #02 – Species System</h3>
+<p>
+In Project Everworld wird es insgesamt 12 verschiedene Spezies geben. Jede davon besitzt ein eigenes Erscheinungsbild, eine individuelle Herkunft und besondere Eigenschaften.
+Die 12 Spezies
+1. Menschen – Eine vielseitige und anpassungsfähige Spezies ohne übernatürliche Abstammung.
+
+2. Engel – Himmlische Wesen, die mit göttlicher Energie und besonderen Fähigkeiten verbunden sind.
+
+3. Gefallene Engel – Einst himmlische Wesen, deren Herkunft und Kräfte durch ihren Fall verändert wurden.
+
+4. Dämonen – Übernatürliche Wesen, die aus der dämonischen Welt stammen und über außergewöhnliche Kräfte verfügen.
+
+5. Sukkubi – Dämonische Wesen, die häufig mit Magie, Verführung und besonderen übernatürlichen Fähigkeiten verbunden sind.
+
+6. Riftgeborene – Wesen, deren Existenz mit mysteriösen Rissen und fremden Dimensionen verbunden ist.
+
+7. Bestienmenschen – Humanoide Wesen mit tierischen Merkmalen und besonderen körperlichen Eigenschaften.
+
+8. Drachenmenschen – Wesen mit drakonischer Abstammung, die menschliche und drachenartige Merkmale vereinen.
+
+9. Elfen – Magisch begabte Wesen, die sich durch ihre charakteristischen körperlichen Merkmale und ihre besondere Verbindung zur Natur auszeichnen.
+
+10. Schattengeborene – Wesen, die mit Dunkelheit und Schattenmagie in Verbindung stehen.
+
+11. Meeresgeborene – Wesen, deren Ursprung und Eigenschaften eng mit den Ozeanen und dem Leben unter Wasser verbunden sind.
+
+12. Haigeborene – Ausschließlich weibliche, humanoide Wesen mit Haimerkmalen. Sie sind an das Leben im Wasser angepasst und besitzen besondere körperliche Fähigkeiten.</p>
+</article>
+
+  
+
+<!-- Copy this article block for every new sneak peek:
+<article class="timeline-entry">
+<div class="timeline-date"><time datetime="YYYY-MM-DD">DD.MM.YYYY</time></div>
+<h3>SNEAK PEEK #02 – Title</h3>
+<p>Insert the text of the sneak peek here.</p>
+</article>
+-->
 </div>
-</div>
-<div class="sneak second">
-<div class="sneak-content">
-<h3>Beyond the Horizon</h3>
-<p>A glimpse into the atmosphere of a new adventure.</p>
-</div>
-</div>
-</div>
-<p class="small-note">Visual placeholders. These are not official screenshots or finished concept artwork.</p>
 </div>
 </section>
 
-<section>
-<div class="container">
-<div class="eyebrow">Liminal Realms</div>
-<h2>More than one adventure.</h2>
-<p class="section-intro">
-Liminal Realms is the fantasy-focused division of Liminal Studios.
-Its projects explore different worlds, settings and forms of interactive storytelling.
-</p>
-</div>
-</section>
 </div>
 
 <!-- BACKROOMS -->
@@ -1057,7 +1150,6 @@ Endless spaces and unsettling environments form the foundation of the experience
 </div>
 </section>
 </div>
-
 <!-- VERIDIAN -->
 <div class="page veridian-theme" id="page-veridian">
 <div class="veridian-hero">
@@ -1167,6 +1259,7 @@ We focus on creating interactive experiences across different genres and worlds.
 Official announcements and updates from Liminal Studios.
 </p>
 <div class="card-grid">
+
 <article class="news-card card">
 <div class="news-date"><time datetime="2026-12-06">06.12.2026</time></div>
 <h3>Liminal Studios Requires Additional Funding for Further Development</h3>
@@ -1189,6 +1282,7 @@ Official announcements and updates from Liminal Studios.
 <p style="margin-top:14px">The concept art will provide an important foundation for later stages of development and help us develop our ideas in a structured way.</p>
 <p style="margin-top:14px">We look forward to beginning this new stage of development and gradually shaping the visual identity of our first game.</p>
 </article>
+
 </div>
 </div>
 </section>
@@ -1225,7 +1319,7 @@ Official announcements and updates from Liminal Studios.
 <tr><td>Software and Licenses</td><td>€1,250</td></tr>
 <tr><td>External Developers and Designers</td><td>€2,000</td></tr>
 <tr><td>Other Development Costs</td><td>€1,500</td></tr>
-<tr><td>Drawing Equipment (for concept Art) </td><td>€1,000</td></tr>
+<tr><td>Drawing Equipment (for concept Art)</td><td>€1,000</td></tr>
 <tr><td>Financial Reserve</td><td>€4,750</td></tr>
 </tbody>
 <tfoot><tr><td>Total</td><td>€25,000</td></tr></tfoot>
@@ -1291,6 +1385,7 @@ const pageNames=[
 'home',
 'projects',
 'horror',
+'liminal-realms',
 'aether',
 'backrooms',
 'veridian',
@@ -1365,7 +1460,7 @@ if(selected){
 selected.classList.add('active');
 }
 
-updateNavigation(pageName);
+updateNavigation(pageName==='aether'?'liminal-realms':pageName);
 setTheme(pageName);
 closeMenu();
 
@@ -1373,6 +1468,7 @@ const titles={
 home:'Liminal Studios',
 projects:'Projects',
 horror:'Horror Division',
+'liminal-realms':'Liminal Realms',
 aether:'Project Aether',
 backrooms:'Backrooms',
 veridian:'VERIDIAN',
