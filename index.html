@@ -420,13 +420,20 @@ linear-gradient(135deg,#e6e8ed,#a9bad9 50%,#d7d2c8);
 /* Project Everworld Countdown */
 .everworld-countdown{
 position:relative;
-min-height:540px;
 width:100%;
-padding:110px 20px 190px;
+
+/* Der Countdown füllt den sichtbaren Bereich
+   unterhalb der Navigation und geht darüber hinaus. */
+min-height:calc(100vh - 82px + 220px);
+min-height:calc(100svh - 82px + 220px);
+
+padding:100px 20px 320px;
+
 display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
+
 background:#000;
 overflow:hidden;
 }
@@ -438,21 +445,27 @@ bottom:0;
 left:0;
 width:100%;
 height:210px;
+
 background:linear-gradient(
 to bottom,
-rgba(0,0,0,0),
-#edf2fa
+rgba(0,0,0,0) 0%,
+rgba(0,0,0,.08) 10%,
+rgba(237,242,250,.35) 55%,
+#edf2fa 100%
 );
+
 pointer-events:none;
 }
 
 .countdown-grid{
 position:relative;
 z-index:1;
+
 display:grid;
 grid-template-columns:repeat(4,minmax(0,1fr));
 justify-content:center;
 align-items:center;
+
 gap:clamp(15px,4vw,55px);
 width:min(900px,100%);
 margin:auto;
@@ -772,8 +785,9 @@ footer{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:500px){
 .everworld-countdown{
-min-height:420px;
-padding:90px 15px 160px;
+min-height:calc(100vh - 72px + 220px);
+min-height:calc(100svh - 72px + 220px);
+padding:90px 15px 320px;
 }
 .countdown-grid{
 grid-template-columns:repeat(2,minmax(0,115px));
