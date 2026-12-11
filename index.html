@@ -98,7 +98,19 @@ z-index:100;
 background:var(--header);
 border-bottom:1px solid var(--border);
 backdrop-filter:blur(18px);
+transition:transform .35s ease;
 }
+
+/* Navigation hidden during the initial countdown view */
+body.countdown-nav-hidden{
+background:#000;
+}
+
+body.countdown-nav-hidden header{
+transform:translateY(-100%);
+pointer-events:none;
+}
+
 .logo{
 display:flex;
 align-items:center;
@@ -420,20 +432,14 @@ linear-gradient(135deg,#e6e8ed,#a9bad9 50%,#d7d2c8);
 /* Project Everworld Countdown */
 .everworld-countdown{
 position:relative;
+min-height:calc(100vh - 82px + 260px);
+min-height:calc(100svh - 82px + 260px);
 width:100%;
-
-/* Der Countdown füllt den sichtbaren Bereich
-   unterhalb der Navigation und geht darüber hinaus. */
-min-height:calc(100vh - 82px + 220px);
-min-height:calc(100svh - 82px + 220px);
-
-padding:100px 20px 320px;
-
+padding:110px 20px 260px;
 display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
-
 background:#000;
 overflow:hidden;
 }
@@ -445,27 +451,21 @@ bottom:0;
 left:0;
 width:100%;
 height:210px;
-
 background:linear-gradient(
 to bottom,
-rgba(0,0,0,0) 0%,
-rgba(0,0,0,.08) 10%,
-rgba(237,242,250,.35) 55%,
-#edf2fa 100%
+rgba(0,0,0,0),
+#edf2fa
 );
-
 pointer-events:none;
 }
 
 .countdown-grid{
 position:relative;
 z-index:1;
-
 display:grid;
 grid-template-columns:repeat(4,minmax(0,1fr));
 justify-content:center;
 align-items:center;
-
 gap:clamp(15px,4vw,55px);
 width:min(900px,100%);
 margin:auto;
@@ -782,12 +782,16 @@ footer{flex-direction:column;align-items:flex-start}
 .budget-table{min-width:480px}
 .budget-table th,.budget-table td{padding:13px 15px}
 .support-cta .button{width:100%}
+
+/* Countdown uses the mobile navigation height */
+.everworld-countdown{
+min-height:calc(100vh - 72px + 260px);
+min-height:calc(100svh - 72px + 260px);
+}
 }
 @media(max-width:500px){
 .everworld-countdown{
-min-height:calc(100vh - 72px + 220px);
-min-height:calc(100svh - 72px + 220px);
-padding:90px 15px 320px;
+padding:90px 15px 260px;
 }
 .countdown-grid{
 grid-template-columns:repeat(2,minmax(0,115px));
@@ -1549,6 +1553,8 @@ const pageNames = [
 const body = document.body;
 const navigation = document.getElementById('navigation');
 const mobileMenu = document.getElementById('mobile-menu');
+const header = document.querySelector('header');
+const countdownElement = document.getElementById('everworld-countdown');
 
 /* THEME */
 
@@ -1579,6 +1585,41 @@ function setTheme(pageName) {
     if (page.classList.contains('veridian-theme')) {
         body.classList.add('veridian-theme');
     }
+}
+
+/* COUNTDOWN NAVIGATION VISIBILITY */
+
+function updateCountdownNavigation() {
+    const aetherPage = document.getElementById('page-aether');
+
+    if (!aetherPage || !countdownElement) {
+        body.classList.remove('countdown-nav-hidden');
+        return;
+    }
+
+    const isAetherActive = aetherPage.classList.contains('active');
+
+    if (!isAetherActive) {
+        body.classList.remove('countdown-nav-hidden');
+        return;
+    }
+
+    /*
+       The navigation remains hidden while the countdown
+       occupies the screen. It returns shortly before the
+       countdown section ends.
+    */
+
+    const showNavigationAt =
+        countdownElement.offsetHeight - 100;
+
+    const shouldHideNavigation =
+        window.scrollY < showNavigationAt;
+
+    body.classList.toggle(
+        'countdown-nav-hidden',
+        shouldHideNavigation
+    );
 }
 
 /* NAVIGATION */
@@ -1643,6 +1684,8 @@ function showPage(pageName) {
     };
 
     document.title = titles[pageName] + ' | Liminal Studios';
+
+    updateCountdownNavigation();
 }
 
 function navigate(pageName) {
@@ -1662,10 +1705,14 @@ function navigate(pageName) {
 
     window.scrollTo({
         top: 0,
-        behavior: window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches ? 'auto' : 'smooth'
+        behavior: pageName === 'aether' ? 'auto' : (
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 'auto' : 'smooth'
+        )
     });
+
+    updateCountdownNavigation();
 }
 
 function toggleMenu() {
@@ -1756,6 +1803,19 @@ countdownInterval = setInterval(
     1000
 );
 
+/* SCROLL EVENT */
+
+window.addEventListener(
+    'scroll',
+    updateCountdownNavigation,
+    { passive: true }
+);
+
+window.addEventListener(
+    'resize',
+    updateCountdownNavigation
+);
+
 /* KEYBOARD */
 
 document.addEventListener('keydown', event => {
@@ -1778,6 +1838,8 @@ window.addEventListener('popstate', () => {
     );
 
     window.scrollTo(0, 0);
+
+    updateCountdownNavigation();
 });
 
 /* INITIALIZATION */
@@ -1798,6 +1860,9 @@ if (!pageNames.includes(initialPage)) {
         '#home'
     );
 }
+
+window.scrollTo(0, 0);
+updateCountdownNavigation();
 
 /* GLOBAL FUNCTIONS FOR HTML ONCLICK */
 
