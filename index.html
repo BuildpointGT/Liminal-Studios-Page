@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -417,6 +418,74 @@ linear-gradient(135deg,#e6e8ed,#a9bad9 50%,#d7d2c8);
 .timeline-entry p{color:var(--muted);font-size:14px}
 .timeline-entry p+p{margin-top:12px}
 
+/* Project Everworld Countdown */
+.everworld-countdown{
+padding:55px 20px;
+text-align:center;
+background:
+radial-gradient(ellipse at center,rgba(112,138,203,.18),transparent 70%),
+linear-gradient(135deg,#e7edf7,#dce5f2);
+border-bottom:1px solid rgba(52,75,120,.15);
+}
+.everworld-countdown .eyebrow{
+color:#708acb;
+margin-bottom:13px;
+}
+.countdown-title{
+color:#24314a;
+font-size:clamp(23px,4vw,36px);
+font-weight:800;
+letter-spacing:1px;
+margin-bottom:12px;
+}
+.countdown-subtitle{
+color:#65748e;
+font-size:14px;
+margin-bottom:30px;
+}
+.countdown-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,115px));
+justify-content:center;
+gap:14px;
+}
+.countdown-unit{
+padding:19px 10px;
+background:rgba(255,255,255,.72);
+border:1px solid rgba(52,75,120,.13);
+border-radius:12px;
+box-shadow:0 8px 25px rgba(54,75,112,.06);
+}
+.countdown-number{
+display:block;
+color:#344c78;
+font-size:clamp(30px,5vw,43px);
+font-weight:800;
+line-height:1.2;
+font-variant-numeric:tabular-nums;
+}
+.countdown-label{
+display:block;
+color:#71809a;
+font-size:10px;
+font-weight:700;
+letter-spacing:1.5px;
+margin-top:8px;
+}
+.countdown-date{
+color:#52678d;
+font-size:12px;
+letter-spacing:2px;
+font-weight:700;
+margin-top:25px;
+}
+.countdown-complete{
+color:#344c78;
+font-size:clamp(22px,4vw,34px);
+font-weight:800;
+letter-spacing:1px;
+}
+
 /* Backrooms */
 .backrooms-theme{
 --bg:#080a07;
@@ -712,6 +781,15 @@ footer{flex-direction:column;align-items:flex-start}
 .budget-table th,.budget-table td{padding:13px 15px}
 .support-cta .button{width:100%}
 }
+@media(max-width:500px){
+.everworld-countdown{
+padding:40px 15px;
+}
+.countdown-grid{
+grid-template-columns:repeat(2,minmax(0,115px));
+gap:10px;
+}
+}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{
 scroll-behavior:auto!important;
@@ -984,8 +1062,53 @@ and a world full of possibilities.
 </section>
 </div>
 
-<!-- PROJECT AETHER -->
+<!-- PROJECT AETHER / EVERWORLD -->
 <div class="page aether-theme" id="page-aether">
+
+<!-- DEVELOPMENT COUNTDOWN -->
+<div class="everworld-countdown" id="everworld-countdown">
+
+<div class="eyebrow">Project Everworld · Official Announcement</div>
+
+<h2 class="countdown-title">
+THE DEVELOPMENT BEGINS IN
+</h2>
+
+<p class="countdown-subtitle">
+A new chapter begins. The journey officially starts soon.
+</p>
+
+<div class="countdown-grid" id="countdown-grid">
+
+<div class="countdown-unit">
+<span class="countdown-number" id="countdown-days">00</span>
+<span class="countdown-label">DAYS</span>
+</div>
+
+<div class="countdown-unit">
+<span class="countdown-number" id="countdown-hours">00</span>
+<span class="countdown-label">HOURS</span>
+</div>
+
+<div class="countdown-unit">
+<span class="countdown-number" id="countdown-minutes">00</span>
+<span class="countdown-label">MINUTES</span>
+</div>
+
+<div class="countdown-unit">
+<span class="countdown-number" id="countdown-seconds">00</span>
+<span class="countdown-label">SECONDS</span>
+</div>
+
+</div>
+
+<div class="countdown-date">
+01 JANUARY 2027 · 00:00 CET
+</div>
+
+</div>
+
+<!-- EXISTING HERO -->
 <div class="aether-hero">
 <div class="container">
 <div class="eyebrow">Liminal Realms · Working Title</div>
@@ -1048,7 +1171,7 @@ Each entry includes its publication date, title and the information we are ready
 
 <div class="sneak-timeline">
 <article class="timeline-entry">
-<div class="timeline-date"><time datetime="YYYY-MM-DD">04.12.2026</time></div>
+<div class="timeline-date"><time datetime="2026-12-04">04.12.2026</time></div>
 <h3>SNEAK PEEK #01 – Character Creation</h3>
 <p><strong>Your character. Your identity. Your world.</strong></p>
 <p>
@@ -1065,86 +1188,84 @@ Das System soll so umfangreich wie möglich sein.
 </article>
 
 <article class="timeline-entry">
-    <div class="timeline-date">
-        <time datetime="YYYY-MM-DD">10.12.2026</time>
-    </div>
+<div class="timeline-date">
+<time datetime="2026-12-10">10.12.2026</time>
+</div>
 
-    <h3>SNEAK PEEK #02 – Species System</h3>
+<h3>SNEAK PEEK #02 – Species System</h3>
 
-    <p>
-        In Project Everworld wird es insgesamt 12 verschiedene Spezies geben.
-        Jede davon besitzt ein eigenes Erscheinungsbild, eine individuelle
-        Herkunft und besondere Eigenschaften.
-    </p>
+<p>
+In Project Everworld wird es insgesamt 12 verschiedene Spezies geben.
+Jede davon besitzt ein eigenes Erscheinungsbild, eine individuelle
+Herkunft und besondere Eigenschaften.
+</p>
 
-    <h4>Die 12 Spezies</h4>
+<h4>Die 12 Spezies</h4>
 
-    <ol>
-        <li>
-            <strong>Menschen</strong> – Eine vielseitige und anpassungsfähige
-            Spezies ohne übernatürliche Abstammung.
-        </li>
-        <li>
-            <strong>Engel</strong> – Himmlische Wesen, die mit göttlicher
-            Energie und besonderen Fähigkeiten verbunden sind.
-        </li>
-        <li>
-            <strong>Gefallene Engel</strong> – Einst himmlische Wesen, deren
-            Herkunft und Kräfte durch ihren Fall verändert wurden.
-        </li>
-        <li>
-            <strong>Dämonen</strong> – Übernatürliche Wesen, die aus der
-            dämonischen Welt stammen und über außergewöhnliche Kräfte verfügen.
-        </li>
-        <li>
-            <strong>Sukkubi</strong> – Dämonische Wesen, die häufig mit Magie,
-            Verführung und besonderen übernatürlichen Fähigkeiten verbunden sind.
-        </li>
-        <li>
-            <strong>Riftgeborene</strong> – Wesen, deren Existenz mit
-            mysteriösen Rissen und fremden Dimensionen verbunden ist.
-        </li>
-        <li>
-            <strong>Bestienmenschen</strong> – Humanoide Wesen mit tierischen
-            Merkmalen und besonderen körperlichen Eigenschaften.
-        </li>
-        <li>
-            <strong>Drachenmenschen</strong> – Wesen mit drakonischer Abstammung,
-            die menschliche und drachenartige Merkmale vereinen.
-        </li>
-        <li>
-            <strong>Elfen</strong> – Magisch begabte Wesen, die sich durch ihre
-            charakteristischen körperlichen Merkmale und ihre besondere
-            Verbindung zur Natur auszeichnen.
-        </li>
-        <li>
-            <strong>Schattengeborene</strong> – Wesen, die mit Dunkelheit
-            und Schattenmagie in Verbindung stehen.
-        </li>
-        <li>
-            <strong>Meeresgeborene</strong> – Wesen, deren Ursprung und
-            Eigenschaften eng mit den Ozeanen und dem Leben unter Wasser
-            verbunden sind.
-        </li>
-        <li>
-            <strong>Haigeborene</strong> – Ausschließlich weibliche,
-            humanoide Wesen mit Haimerkmalen. Sie sind an das Leben im Wasser
-            angepasst und besitzen besondere körperliche Fähigkeiten.
-        </li>
-    </ol>
+<ol>
+<li>
+<strong>Menschen</strong> – Eine vielseitige und anpassungsfähige
+Spezies ohne übernatürliche Abstammung.
+</li>
+<li>
+<strong>Engel</strong> – Himmlische Wesen, die mit göttlicher
+Energie und besonderen Fähigkeiten verbunden sind.
+</li>
+<li>
+<strong>Gefallene Engel</strong> – Einst himmlische Wesen, deren
+Herkunft und Kräfte durch ihren Fall verändert wurden.
+</li>
+<li>
+<strong>Dämonen</strong> – Übernatürliche Wesen, die aus der
+dämonischen Welt stammen und über außergewöhnliche Kräfte verfügen.
+</li>
+<li>
+<strong>Sukkubi</strong> – Dämonische Wesen, die häufig mit Magie,
+Verführung und besonderen übernatürlichen Fähigkeiten verbunden sind.
+</li>
+<li>
+<strong>Riftgeborene</strong> – Wesen, deren Existenz mit
+mysteriösen Rissen und fremden Dimensionen verbunden ist.
+</li>
+<li>
+<strong>Bestienmenschen</strong> – Humanoide Wesen mit tierischen
+Merkmalen und besonderen körperlichen Eigenschaften.
+</li>
+<li>
+<strong>Drachenmenschen</strong> – Wesen mit drakonischer Abstammung,
+die menschliche und drachenartige Merkmale vereinen.
+</li>
+<li>
+<strong>Elfen</strong> – Magisch begabte Wesen, die sich durch ihre
+charakteristischen körperlichen Merkmale und ihre besondere
+Verbindung zur Natur auszeichnen.
+</li>
+<li>
+<strong>Schattengeborene</strong> – Wesen, die mit Dunkelheit
+und Schattenmagie in Verbindung stehen.
+</li>
+<li>
+<strong>Meeresgeborene</strong> – Wesen, deren Ursprung und
+Eigenschaften eng mit den Ozeanen und dem Leben unter Wasser
+verbunden sind.
+</li>
+<li>
+<strong>Haigeborene</strong> – Ausschließlich weibliche,
+humanoide Wesen mit Haimerkmalen. Sie sind an das Leben im Wasser
+angepasst und besitzen besondere körperliche Fähigkeiten.
+</li>
+</ol>
 
-    <p>
-        Weitere Informationen zu den einzelnen Spezies und ihren
-        Besonderheiten werden wir zu einem späteren Zeitpunkt veröffentlichen.
-    </p>
+<p>
+Weitere Informationen zu den einzelnen Spezies und ihren
+Besonderheiten werden wir zu einem späteren Zeitpunkt veröffentlichen.
+</p>
 </article>
-
-  
 
 <!-- Copy this article block for every new sneak peek:
 <article class="timeline-entry">
 <div class="timeline-date"><time datetime="YYYY-MM-DD">DD.MM.YYYY</time></div>
-<h3>SNEAK PEEK #02 – Title</h3>
+<h3>SNEAK PEEK #03 – Title</h3>
 <p>Insert the text of the sneak peek here.</p>
 </article>
 -->
@@ -1195,6 +1316,7 @@ Endless spaces and unsettling environments form the foundation of the experience
 </div>
 </section>
 </div>
+
 <!-- VERIDIAN -->
 <div class="page veridian-theme" id="page-veridian">
 <div class="veridian-hero">
@@ -1560,7 +1682,64 @@ behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'s
 block:'start'
 });
 }
+
+/* Project Everworld Development Countdown */
+
+const countdownTarget = new Date(
+'2027-01-01T00:00:00+01:00'
+).getTime();
+
+let countdownInterval;
+
+function updateEverworldCountdown(){
+
+const now=Date.now();
+const distance=countdownTarget-now;
+
+const countdown=document.getElementById('everworld-countdown');
+
+if(!countdown)return;
+
+if(distance<=0){
+
+countdown.innerHTML=`
+<div class="eyebrow">
+PROJECT EVERWORLD · DEVELOPMENT
+</div>
+
+<div class="countdown-complete">
+DEVELOPMENT HAS OFFICIALLY BEGUN.
+</div>
+
+<p class="countdown-subtitle">
+01 JANUARY 2027 · THE BEGINNING OF A NEW ERA.
+</p>
+`;
+
+clearInterval(countdownInterval);
+return;
 }
+
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance/(1000*60*60))%24);
+const minutes=Math.floor((distance/(1000*60))%60);
+const seconds=Math.floor((distance/1000)%60);
+
+document.getElementById('countdown-days').textContent=
+String(days).padStart(2,'0');
+
+document.getElementById('countdown-hours').textContent=
+String(hours).padStart(2,'0');
+
+document.getElementById('countdown-minutes').textContent=
+String(minutes).padStart(2,'0');
+
+document.getElementById('countdown-seconds').textContent=
+String(seconds).padStart(2,'0');
+}
+
+updateEverworldCountdown();
+countdownInterval=setInterval(updateEverworldCountdown,1000);
 
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape' && navigation.classList.contains('open')){
