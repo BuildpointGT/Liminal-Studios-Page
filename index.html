@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -420,70 +419,60 @@ linear-gradient(135deg,#e6e8ed,#a9bad9 50%,#d7d2c8);
 
 /* Project Everworld Countdown */
 .everworld-countdown{
-padding:55px 20px;
-text-align:center;
-background:
-radial-gradient(ellipse at center,rgba(112,138,203,.18),transparent 70%),
-linear-gradient(135deg,#e7edf7,#dce5f2);
-border-bottom:1px solid rgba(52,75,120,.15);
-}
-.everworld-countdown .eyebrow{
-color:#708acb;
-margin-bottom:13px;
-}
-.countdown-title{
-color:#24314a;
-font-size:clamp(23px,4vw,36px);
-font-weight:800;
-letter-spacing:1px;
-margin-bottom:12px;
-}
-.countdown-subtitle{
-color:#65748e;
-font-size:14px;
-margin-bottom:30px;
-}
-.countdown-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,115px));
+position:relative;
+min-height:540px;
+width:100%;
+padding:110px 20px 190px;
+display:flex;
+align-items:center;
 justify-content:center;
-gap:14px;
+text-align:center;
+background:#000;
+overflow:hidden;
 }
+
+.everworld-countdown::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:210px;
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0),
+#edf2fa
+);
+pointer-events:none;
+}
+
+.countdown-grid{
+position:relative;
+z-index:1;
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+justify-content:center;
+align-items:center;
+gap:clamp(15px,4vw,55px);
+width:min(900px,100%);
+margin:auto;
+}
+
 .countdown-unit{
-padding:19px 10px;
-background:rgba(255,255,255,.72);
-border:1px solid rgba(52,75,120,.13);
-border-radius:12px;
-box-shadow:0 8px 25px rgba(54,75,112,.06);
+display:flex;
+align-items:center;
+justify-content:center;
+min-width:0;
 }
+
 .countdown-number{
 display:block;
-color:#344c78;
-font-size:clamp(30px,5vw,43px);
-font-weight:800;
-line-height:1.2;
+color:#fff;
+font-size:clamp(42px,8vw,92px);
+font-weight:700;
+line-height:1;
+letter-spacing:-3px;
 font-variant-numeric:tabular-nums;
-}
-.countdown-label{
-display:block;
-color:#71809a;
-font-size:10px;
-font-weight:700;
-letter-spacing:1.5px;
-margin-top:8px;
-}
-.countdown-date{
-color:#52678d;
-font-size:12px;
-letter-spacing:2px;
-font-weight:700;
-margin-top:25px;
-}
-.countdown-complete{
-color:#344c78;
-font-size:clamp(22px,4vw,34px);
-font-weight:800;
-letter-spacing:1px;
 }
 
 /* Backrooms */
@@ -782,10 +771,17 @@ footer{flex-direction:column;align-items:flex-start}
 .support-cta .button{width:100%}
 }
 @media(max-width:500px){
-.everworld-countdown{padding:40px 15px}
+.everworld-countdown{
+min-height:420px;
+padding:90px 15px 160px;
+}
 .countdown-grid{
 grid-template-columns:repeat(2,minmax(0,115px));
-gap:10px;
+gap:30px 20px;
+}
+.countdown-number{
+font-size:clamp(42px,12vw,65px);
+letter-spacing:-2px;
 }
 }
 @media(prefers-reduced-motion:reduce){
@@ -1066,34 +1062,20 @@ and a world full of possibilities.
 
 <!-- DEVELOPMENT COUNTDOWN -->
 <div class="everworld-countdown" id="everworld-countdown">
-<div class="eyebrow">Project Everworld · Official Announcement</div>
-<h2 class="countdown-title">THE DEVELOPMENT BEGINS IN</h2>
-<p class="countdown-subtitle">
-A new chapter begins. The journey officially starts soon.
-</p>
-
-<div class="countdown-grid" id="countdown-grid">
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-days">00</span>
-<span class="countdown-label">DAYS</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-hours">00</span>
-<span class="countdown-label">HOURS</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-minutes">00</span>
-<span class="countdown-label">MINUTES</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-seconds">00</span>
-<span class="countdown-label">SECONDS</span>
-</div>
-</div>
-
-<div class="countdown-date">
-01 JANUARY 2027 · 00:00 CET
-</div>
+    <div class="countdown-grid" id="countdown-grid">
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-days">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-hours">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-minutes">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-seconds">00</span>
+        </div>
+    </div>
 </div>
 
 <!-- EXISTING HERO -->
@@ -1719,20 +1701,7 @@ function updateEverworldCountdown() {
     if (!countdown) return;
 
     if (distance <= 0) {
-        countdown.innerHTML = `
-            <div class="eyebrow">
-                PROJECT EVERWORLD · DEVELOPMENT
-            </div>
-
-            <div class="countdown-complete">
-                DEVELOPMENT HAS OFFICIALLY BEGUN.
-            </div>
-
-            <p class="countdown-subtitle">
-                01 JANUARY 2027 · THE BEGINNING OF A NEW ERA.
-            </p>
-        `;
-
+        countdown.innerHTML = '';
         clearInterval(countdownInterval);
         return;
     }
