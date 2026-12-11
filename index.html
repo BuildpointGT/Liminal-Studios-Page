@@ -27,6 +27,7 @@
 --max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
 min-height:100vh;
@@ -469,7 +470,6 @@ align-items:center;
 gap:clamp(15px,4vw,55px);
 width:min(900px,100%);
 margin:auto;
-transform:translateY(-30px);
 }
 
 .countdown-unit{
@@ -832,7 +832,7 @@ transition-duration:.01ms!important;
 <button class="nav-link" data-page="liminal-realms" onclick="navigate('liminal-realms')">Liminal Realms</button>
 <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
 <button class="nav-link" data-page="news" onclick="navigate('news')">News</button>
-<button class="nav-link" data-page="support" onclick="navigate('support')">Support</button>
+<button class="nav-link" data-page="support" id="support-nav-link" onclick="navigate('support')">Support</button>
 <button class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</button>
 </nav>
 </header>
@@ -1081,20 +1081,20 @@ and a world full of possibilities.
 
 <!-- DEVELOPMENT COUNTDOWN -->
 <div class="everworld-countdown" id="everworld-countdown">
-<div class="countdown-grid" id="countdown-grid">
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-days">00</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-hours">00</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-minutes">00</span>
-</div>
-<div class="countdown-unit">
-<span class="countdown-number" id="countdown-seconds">00</span>
-</div>
-</div>
+    <div class="countdown-grid" id="countdown-grid">
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-days">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-hours">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-minutes">00</span>
+        </div>
+        <div class="countdown-unit">
+            <span class="countdown-number" id="countdown-seconds">00</span>
+        </div>
+    </div>
 </div>
 
 <!-- EXISTING HERO -->
@@ -1508,11 +1508,7 @@ For general inquiries, collaboration requests or other studio-related matters, c
 <div class="card">
 <div class="card-symbol">✉</div>
 <h3>Contact Information</h3>
-<p>For general studio inquiries, please contact us by email:</p>
-<p style="margin-top:14px">
-<a class="text-link" href="mailto:liminal.studios.dev@gmail.com">liminal.studios.dev@gmail.com</a>
-</p>
-<span class="tag">Official Studio Contact</span>
+<p>Our contact details are currently unavailable. Please check back at a later time.</p>
 </div>
 </div>
 </section>
@@ -1529,13 +1525,23 @@ For general inquiries, collaboration requests or other studio-related matters, c
 <button onclick="navigate('about')">About</button>
 <button onclick="navigate('projects')">Projects</button>
 <button onclick="navigate('news')">News</button>
-<button onclick="navigate('support')">Support</button>
+<button id="support-footer-link" onclick="navigate('support')">Support</button>
 <button onclick="navigate('contact')">Contact</button>
 </div>
 </footer>
 
 <script>
 /* PAGE CONFIGURATION */
+
+/*
+   PARENT WATCH MODE
+   Enabled  = Support is hidden and cannot be opened.
+   Disabled = Support is visible and accessible.
+
+   Change only the word inside the quotation marks.
+*/
+const PARENT_WATCH_MODE = 'Enabled';
+const parentWatchEnabled = PARENT_WATCH_MODE === 'Enabled';
 
 const pageNames = [
     'home',
@@ -1556,6 +1562,15 @@ const navigation = document.getElementById('navigation');
 const mobileMenu = document.getElementById('mobile-menu');
 const header = document.querySelector('header');
 const countdownElement = document.getElementById('everworld-countdown');
+
+/* Apply Parent Watch Mode to every Support entry point. */
+if (parentWatchEnabled) {
+    const supportNavLink = document.getElementById('support-nav-link');
+    const supportFooterLink = document.getElementById('support-footer-link');
+
+    if (supportNavLink) supportNavLink.hidden = true;
+    if (supportFooterLink) supportFooterLink.hidden = true;
+}
 
 /* THEME */
 
@@ -1649,6 +1664,10 @@ function closeMenu() {
 }
 
 function showPage(pageName) {
+    if (parentWatchEnabled && pageName === 'support') {
+        pageName = 'home';
+    }
+
     if (!pageNames.includes(pageName)) {
         pageName = 'home';
     }
@@ -1690,6 +1709,10 @@ function showPage(pageName) {
 }
 
 function navigate(pageName) {
+    if (parentWatchEnabled && pageName === 'support') {
+        pageName = 'home';
+    }
+
     if (!pageNames.includes(pageName)) {
         pageName = 'home';
     }
@@ -1832,7 +1855,12 @@ document.addEventListener('keydown', event => {
 /* BROWSER BACK / FORWARD */
 
 window.addEventListener('popstate', () => {
-    const pageName = location.hash.slice(1) || 'home';
+    let pageName = location.hash.slice(1) || 'home';
+
+    if (parentWatchEnabled && pageName === 'support') {
+        pageName = 'home';
+        history.replaceState({ page: 'home' }, '', '#home');
+    }
 
     showPage(
         pageNames.includes(pageName) ? pageName : 'home'
@@ -1848,7 +1876,12 @@ window.addEventListener('popstate', () => {
 document.getElementById('year').textContent =
     new Date().getFullYear();
 
-const initialPage = location.hash.slice(1);
+let initialPage = location.hash.slice(1);
+
+if (parentWatchEnabled && initialPage === 'support') {
+    initialPage = 'home';
+    history.replaceState({ page: 'home' }, '', '#home');
+}
 
 showPage(
     pageNames.includes(initialPage) ? initialPage : 'home'
