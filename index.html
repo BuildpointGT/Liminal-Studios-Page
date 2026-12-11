@@ -782,9 +782,7 @@ footer{flex-direction:column;align-items:flex-start}
 .support-cta .button{width:100%}
 }
 @media(max-width:500px){
-.everworld-countdown{
-padding:40px 15px;
-}
+.everworld-countdown{padding:40px 15px}
 .countdown-grid{
 grid-template-columns:repeat(2,minmax(0,115px));
 gap:10px;
@@ -800,6 +798,7 @@ transition-duration:.01ms!important;
 }
 </style>
 </head>
+
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -1067,45 +1066,34 @@ and a world full of possibilities.
 
 <!-- DEVELOPMENT COUNTDOWN -->
 <div class="everworld-countdown" id="everworld-countdown">
-
 <div class="eyebrow">Project Everworld · Official Announcement</div>
-
-<h2 class="countdown-title">
-THE DEVELOPMENT BEGINS IN
-</h2>
-
+<h2 class="countdown-title">THE DEVELOPMENT BEGINS IN</h2>
 <p class="countdown-subtitle">
 A new chapter begins. The journey officially starts soon.
 </p>
 
 <div class="countdown-grid" id="countdown-grid">
-
 <div class="countdown-unit">
 <span class="countdown-number" id="countdown-days">00</span>
 <span class="countdown-label">DAYS</span>
 </div>
-
 <div class="countdown-unit">
 <span class="countdown-number" id="countdown-hours">00</span>
 <span class="countdown-label">HOURS</span>
 </div>
-
 <div class="countdown-unit">
 <span class="countdown-number" id="countdown-minutes">00</span>
 <span class="countdown-label">MINUTES</span>
 </div>
-
 <div class="countdown-unit">
 <span class="countdown-number" id="countdown-seconds">00</span>
 <span class="countdown-label">SECONDS</span>
 </div>
-
 </div>
 
 <div class="countdown-date">
 01 JANUARY 2027 · 00:00 CET
 </div>
-
 </div>
 
 <!-- EXISTING HERO -->
@@ -1138,19 +1126,16 @@ Its focus lies on freedom, exploration, character customization and a world that
 <h3>Character Creation</h3>
 <p>Create and customize your own character. Appearance, identity and personal choices are central to the experience.</p>
 </div>
-
 <div class="card">
 <div class="card-symbol">◇</div>
 <h3>Fantasy World</h3>
 <p>Discover different locations, environments, cultures and places across a large fantasy setting.</p>
 </div>
-
 <div class="card">
 <div class="card-symbol">⚔</div>
 <h3>Combat & Abilities</h3>
 <p>Develop your own approach to combat. Weapons, magic and abilities form part of the planned experience.</p>
 </div>
-
 <div class="card">
 <div class="card-symbol">◎</div>
 <h3>Multiplayer</h3>
@@ -1170,6 +1155,7 @@ Each entry includes its publication date, title and the information we are ready
 </p>
 
 <div class="sneak-timeline">
+
 <article class="timeline-entry">
 <div class="timeline-date"><time datetime="2026-12-04">04.12.2026</time></div>
 <h3>SNEAK PEEK #01 – Character Creation</h3>
@@ -1269,10 +1255,10 @@ Besonderheiten werden wir zu einem späteren Zeitpunkt veröffentlichen.
 <p>Insert the text of the sneak peek here.</p>
 </article>
 -->
+
 </div>
 </div>
 </section>
-
 </div>
 
 <!-- BACKROOMS -->
@@ -1548,221 +1534,296 @@ For general inquiries, collaboration requests or other studio-related matters, c
 </footer>
 
 <script>
-const pageNames=[
-'home',
-'projects',
-'horror',
-'liminal-realms',
-'aether',
-'backrooms',
-'veridian',
-'about',
-'news',
-'support',
-'contact'
+/* PAGE CONFIGURATION */
+
+const pageNames = [
+    'home',
+    'projects',
+    'horror',
+    'liminal-realms',
+    'aether',
+    'backrooms',
+    'veridian',
+    'about',
+    'news',
+    'support',
+    'contact'
 ];
 
-const body=document.body;
-const navigation=document.getElementById('navigation');
-const mobileMenu=document.getElementById('mobile-menu');
+const body = document.body;
+const navigation = document.getElementById('navigation');
+const mobileMenu = document.getElementById('mobile-menu');
 
-function setTheme(pageName){
-body.classList.remove(
-'horror-theme',
-'aether-theme',
-'backrooms-theme',
-'veridian-theme'
-);
+/* THEME */
 
-const page=document.getElementById('page-'+pageName);
+function setTheme(pageName) {
+    body.classList.remove(
+        'horror-theme',
+        'aether-theme',
+        'backrooms-theme',
+        'veridian-theme'
+    );
 
-if(!page)return;
+    const page = document.getElementById('page-' + pageName);
 
-if(page.classList.contains('horror-theme')){
-body.classList.add('horror-theme');
-}
-if(page.classList.contains('aether-theme')){
-body.classList.add('aether-theme');
-}
-if(page.classList.contains('backrooms-theme')){
-body.classList.add('backrooms-theme');
-}
-if(page.classList.contains('veridian-theme')){
-body.classList.add('veridian-theme');
-}
-}
+    if (!page) return;
 
-function updateNavigation(pageName){
-document.querySelectorAll('.nav-link').forEach(link=>{
-const isActive=link.dataset.page===pageName;
-link.classList.toggle('active',isActive);
+    if (page.classList.contains('horror-theme')) {
+        body.classList.add('horror-theme');
+    }
 
-if(isActive){
-link.setAttribute('aria-current','page');
-}else{
-link.removeAttribute('aria-current');
-}
-});
+    if (page.classList.contains('aether-theme')) {
+        body.classList.add('aether-theme');
+    }
+
+    if (page.classList.contains('backrooms-theme')) {
+        body.classList.add('backrooms-theme');
+    }
+
+    if (page.classList.contains('veridian-theme')) {
+        body.classList.add('veridian-theme');
+    }
 }
 
-function closeMenu(){
-navigation.classList.remove('open');
-mobileMenu.setAttribute('aria-expanded','false');
-mobileMenu.setAttribute('aria-label','Open navigation');
-mobileMenu.textContent='☰';
+/* NAVIGATION */
+
+function updateNavigation(pageName) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.dataset.page === pageName;
+
+        link.classList.toggle('active', isActive);
+
+        if (isActive) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
 }
 
-function showPage(pageName){
-if(!pageNames.includes(pageName)){
-pageName='home';
+function closeMenu() {
+    navigation.classList.remove('open');
+
+    mobileMenu.setAttribute('aria-expanded', 'false');
+    mobileMenu.setAttribute('aria-label', 'Open navigation');
+
+    mobileMenu.textContent = '☰';
 }
 
-document.querySelectorAll('.page').forEach(page=>{
-page.classList.remove('active');
-});
+function showPage(pageName) {
+    if (!pageNames.includes(pageName)) {
+        pageName = 'home';
+    }
 
-const selected=document.getElementById('page-'+pageName);
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
 
-if(selected){
-selected.classList.add('active');
+    const selected = document.getElementById('page-' + pageName);
+
+    if (selected) {
+        selected.classList.add('active');
+    }
+
+    updateNavigation(
+        pageName === 'aether' ? 'liminal-realms' : pageName
+    );
+
+    setTheme(pageName);
+    closeMenu();
+
+    const titles = {
+        home: 'Liminal Studios',
+        projects: 'Projects',
+        horror: 'Horror Division',
+        'liminal-realms': 'Liminal Realms',
+        aether: 'Project Everworld',
+        backrooms: 'Backrooms',
+        veridian: 'VERIDIAN',
+        about: 'About',
+        news: 'News',
+        support: 'Support Liminal Studios',
+        contact: 'Contact'
+    };
+
+    document.title = titles[pageName] + ' | Liminal Studios';
 }
 
-updateNavigation(pageName==='aether'?'liminal-realms':pageName);
-setTheme(pageName);
-closeMenu();
+function navigate(pageName) {
+    if (!pageNames.includes(pageName)) {
+        pageName = 'home';
+    }
 
-const titles={
-home:'Liminal Studios',
-projects:'Projects',
-horror:'Horror Division',
-'liminal-realms':'Liminal Realms',
-aether:'Project Aether',
-backrooms:'Backrooms',
-veridian:'VERIDIAN',
-about:'About',
-news:'News',
-support:'Support Liminal Studios',
-contact:'Contact'
-};
+    showPage(pageName);
 
-document.title=titles[pageName]+' | Liminal Studios';
+    if (location.hash !== '#' + pageName) {
+        history.pushState(
+            { page: pageName },
+            '',
+            '#' + pageName
+        );
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches ? 'auto' : 'smooth'
+    });
 }
 
-function navigate(pageName){
-if(!pageNames.includes(pageName)){
-pageName='home';
+function toggleMenu() {
+    const isOpen = navigation.classList.toggle('open');
+
+    mobileMenu.setAttribute('aria-expanded', String(isOpen));
+
+    mobileMenu.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+    );
+
+    mobileMenu.textContent = isOpen ? '✕' : '☰';
 }
 
-showPage(pageName);
+/* SCROLL TO SECTION */
 
-if(location.hash!=='#'+pageName){
-history.pushState({page:pageName},'','#'+pageName);
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 'auto' : 'smooth',
+            block: 'start'
+        });
+    }
 }
 
-window.scrollTo({
-top:0,
-behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
-});
-}
-
-function toggleMenu(){
-const isOpen=navigation.classList.toggle('open');
-
-mobileMenu.setAttribute('aria-expanded',String(isOpen));
-mobileMenu.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');
-mobileMenu.textContent=isOpen?'✕':'☰';
-}
-
-function scrollToSection(sectionId){
-const section=document.getElementById(sectionId);
-
-if(section){
-section.scrollIntoView({
-behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
-block:'start'
-});
-}
-
-/* Project Everworld Development Countdown */
+/* PROJECT EVERWORLD COUNTDOWN */
 
 const countdownTarget = new Date(
-'2027-01-01T00:00:00+01:00'
+    '2027-01-01T00:00:00+01:00'
 ).getTime();
 
 let countdownInterval;
 
-function updateEverworldCountdown(){
+function updateEverworldCountdown() {
+    const now = Date.now();
+    const distance = countdownTarget - now;
 
-const now=Date.now();
-const distance=countdownTarget-now;
+    const countdown = document.getElementById(
+        'everworld-countdown'
+    );
 
-const countdown=document.getElementById('everworld-countdown');
+    if (!countdown) return;
 
-if(!countdown)return;
+    if (distance <= 0) {
+        countdown.innerHTML = `
+            <div class="eyebrow">
+                PROJECT EVERWORLD · DEVELOPMENT
+            </div>
 
-if(distance<=0){
+            <div class="countdown-complete">
+                DEVELOPMENT HAS OFFICIALLY BEGUN.
+            </div>
 
-countdown.innerHTML=`
-<div class="eyebrow">
-PROJECT EVERWORLD · DEVELOPMENT
-</div>
+            <p class="countdown-subtitle">
+                01 JANUARY 2027 · THE BEGINNING OF A NEW ERA.
+            </p>
+        `;
 
-<div class="countdown-complete">
-DEVELOPMENT HAS OFFICIALLY BEGUN.
-</div>
+        clearInterval(countdownInterval);
+        return;
+    }
 
-<p class="countdown-subtitle">
-01 JANUARY 2027 · THE BEGINNING OF A NEW ERA.
-</p>
-`;
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
 
-clearInterval(countdownInterval);
-return;
-}
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
 
-const days=Math.floor(distance/(1000*60*60*24));
-const hours=Math.floor((distance/(1000*60*60))%24);
-const minutes=Math.floor((distance/(1000*60))%60);
-const seconds=Math.floor((distance/1000)%60);
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
 
-document.getElementById('countdown-days').textContent=
-String(days).padStart(2,'0');
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
 
-document.getElementById('countdown-hours').textContent=
-String(hours).padStart(2,'0');
+    document.getElementById('countdown-days').textContent =
+        String(days).padStart(2, '0');
 
-document.getElementById('countdown-minutes').textContent=
-String(minutes).padStart(2,'0');
+    document.getElementById('countdown-hours').textContent =
+        String(hours).padStart(2, '0');
 
-document.getElementById('countdown-seconds').textContent=
-String(seconds).padStart(2,'0');
+    document.getElementById('countdown-minutes').textContent =
+        String(minutes).padStart(2, '0');
+
+    document.getElementById('countdown-seconds').textContent =
+        String(seconds).padStart(2, '0');
 }
 
 updateEverworldCountdown();
-countdownInterval=setInterval(updateEverworldCountdown,1000);
 
-document.addEventListener('keydown',event=>{
-if(event.key==='Escape' && navigation.classList.contains('open')){
-closeMenu();
-mobileMenu.focus();
-}
+countdownInterval = setInterval(
+    updateEverworldCountdown,
+    1000
+);
+
+/* KEYBOARD */
+
+document.addEventListener('keydown', event => {
+    if (
+        event.key === 'Escape' &&
+        navigation.classList.contains('open')
+    ) {
+        closeMenu();
+        mobileMenu.focus();
+    }
 });
 
-window.addEventListener('popstate',()=>{
-const pageName=location.hash.slice(1)||'home';
-showPage(pageNames.includes(pageName)?pageName:'home');
-window.scrollTo(0,0);
+/* BROWSER BACK / FORWARD */
+
+window.addEventListener('popstate', () => {
+    const pageName = location.hash.slice(1) || 'home';
+
+    showPage(
+        pageNames.includes(pageName) ? pageName : 'home'
+    );
+
+    window.scrollTo(0, 0);
 });
 
-document.getElementById('year').textContent=new Date().getFullYear();
+/* INITIALIZATION */
 
-const initialPage=location.hash.slice(1);
+document.getElementById('year').textContent =
+    new Date().getFullYear();
 
-showPage(pageNames.includes(initialPage)?initialPage:'home');
+const initialPage = location.hash.slice(1);
 
-if(!pageNames.includes(initialPage)){
-history.replaceState({page:'home'},'','#home');
+showPage(
+    pageNames.includes(initialPage) ? initialPage : 'home'
+);
+
+if (!pageNames.includes(initialPage)) {
+    history.replaceState(
+        { page: 'home' },
+        '',
+        '#home'
+    );
 }
+
+/* GLOBAL FUNCTIONS FOR HTML ONCLICK */
+
+window.navigate = navigate;
+window.showPage = showPage;
+window.toggleMenu = toggleMenu;
+window.scrollToSection = scrollToSection;
+
 </script>
+
 </body>
 </html>
