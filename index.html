@@ -1157,7 +1157,7 @@ Each entry includes its publication date, title and the information we are ready
 
 <div class="sneak-timeline">
 
-<article class="timeline-entry">
+<article class="timeline-entry" data-sneak-peek="01">
 <div class="timeline-date"><time datetime="2026-12-04">04.12.2026</time></div>
 <h3>SNEAK PEEK #01 – Character Creation</h3>
 <p><strong>Your character. Your identity. Your world.</strong></p>
@@ -1174,7 +1174,7 @@ Das System soll so umfangreich wie möglich sein.
 </p>
 </article>
 
-<article class="timeline-entry">
+<article class="timeline-entry" data-sneak-peek="02">
 <div class="timeline-date">
 <time datetime="2026-12-10">10.12.2026</time>
 </div>
@@ -1249,13 +1249,66 @@ Besonderheiten werden wir zu einem späteren Zeitpunkt veröffentlichen.
 </p>
 </article>
 
-<!-- Copy this article block for every new sneak peek:
-<article class="timeline-entry">
-<div class="timeline-date"><time datetime="YYYY-MM-DD">DD.MM.YYYY</time></div>
-<h3>SNEAK PEEK #03 – Title</h3>
-<p>Insert the text of the sneak peek here.</p>
+<!-- FUTURE SNEAK PEEKS: hidden automatically until their release date. -->
+<article class="timeline-entry" data-sneak-peek="03" hidden>
+<div class="timeline-date"><time datetime="2026-12-27">27.12.2026</time></div>
+<h3>SNEAK PEEK #03 – Story Excerpt</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
 </article>
--->
+
+<article class="timeline-entry" data-sneak-peek="04" hidden>
+<div class="timeline-date"><time datetime="2027-01-31">31.01.2027</time></div>
+<h3>SNEAK PEEK #04 – Combat System</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="05" hidden>
+<div class="timeline-date"><time datetime="2027-03-07">07.03.2027</time></div>
+<h3>SNEAK PEEK #05 – Equipment System</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="06" hidden>
+<div class="timeline-date"><time datetime="2027-04-11">11.04.2027</time></div>
+<h3>SNEAK PEEK #06 – Magic System</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="07" hidden>
+<div class="timeline-date"><time datetime="2027-05-23">23.05.2027</time></div>
+<h3>SNEAK PEEK #07 – World &amp; Exploration</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="08" hidden>
+<div class="timeline-date"><time datetime="2027-07-04">04.07.2027</time></div>
+<h3>SNEAK PEEK #08 – Guild System</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="09" hidden>
+<div class="timeline-date"><time datetime="2027-08-11">11.08.2027</time></div>
+<h3>SNEAK PEEK #09 – Bossgegner &amp; Dungeons</h3>
+<p>Weitere Informationen zu diesem Sneak Peek werden zur Veröffentlichung bekannt gegeben.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="10" hidden>
+<div class="timeline-date"><time datetime="2027-09-26">26.09.2027</time></div>
+<h3>SNEAK PEEK #10 – Thema folgt</h3>
+<p>Das Thema dieses Sneak Peeks wird zu einem späteren Zeitpunkt angekündigt.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="11" hidden>
+<div class="timeline-date"><time datetime="2027-11-07">07.11.2027</time></div>
+<h3>SNEAK PEEK #11 – Thema folgt</h3>
+<p>Das Thema dieses Sneak Peeks wird zu einem späteren Zeitpunkt angekündigt.</p>
+</article>
+
+<article class="timeline-entry" data-sneak-peek="12" hidden>
+<div class="timeline-date"><time datetime="2027-12-19">19.12.2027</time></div>
+<h3>SNEAK PEEK #12 – Thema folgt</h3>
+<p>Das Thema dieses Sneak Peeks wird zu einem späteren Zeitpunkt angekündigt.</p>
+</article>
 
 </div>
 </div>
@@ -1542,6 +1595,45 @@ For general inquiries, collaboration requests or other studio-related matters, c
 */
 const PARENT_WATCH_MODE = 'Enabled';
 const parentWatchEnabled = PARENT_WATCH_MODE === 'Enabled';
+
+/* SNEAK PEEK RELEASE SCHEDULE
+   Change the dates here. Format: YYYY-MM-DD.
+   Entries become visible automatically on their release date.
+*/
+const SNEAK_PEEK_RELEASES = {
+    '01': '2026-12-04',
+    '02': '2026-12-10',
+    '03': '2026-12-27',
+    '04': '2027-01-31',
+    '05': '2027-03-07',
+    '06': '2027-04-11',
+    '07': '2027-05-23',
+    '08': '2027-07-04',
+    '09': '2027-08-11',
+    '10': '2027-09-26',
+    '11': '2027-11-07',
+    '12': '2027-12-19'
+};
+
+function updateSneakPeekVisibility() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    document.querySelectorAll('.timeline-entry[data-sneak-peek]').forEach(entry => {
+        const sneakPeekId = entry.dataset.sneakPeek;
+        const releaseDateString = SNEAK_PEEK_RELEASES[sneakPeekId];
+
+        if (!releaseDateString) {
+            entry.hidden = true;
+            return;
+        }
+
+        const [year, month, day] = releaseDateString.split('-').map(Number);
+        const releaseDate = new Date(year, month - 1, day);
+        entry.hidden = today < releaseDate;
+    });
+}
+
 
 const pageNames = [
     'home',
@@ -1872,6 +1964,8 @@ window.addEventListener('popstate', () => {
 });
 
 /* INITIALIZATION */
+
+updateSneakPeekVisibility();
 
 document.getElementById('year').textContent =
     new Date().getFullYear();
